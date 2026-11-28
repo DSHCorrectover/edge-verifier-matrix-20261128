@@ -7,4 +7,4 @@ Contents:
 Key results:
 - python-cryptography: 6/11 small-order forgeries ACCEPTED
 - mbedTLS 3.6.2 core: zero Ed25519 verifier (EdDSA split to TF-PSA-Crypto; symbol-level check)
-Repo: github.com/DSHCorrectover/edge-verifier-matrix-20261128 (main=1312863)
+Repo: github.com/DSHCorrectover/edge-verifier-matrix-20261128 (main=71d207f, refreshed 2026-11-28 after Brennan v0.2 review)

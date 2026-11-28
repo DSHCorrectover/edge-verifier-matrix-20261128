@@ -5,8 +5,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+/* 2026-11-28 fix (Brennan Zambo review of v0.2): 0x4101 is not the Twisted
+ * Edwards public key type. The correct raw encoding is
+ * PSA_KEY_TYPE_ECC_PUBLIC_KEY(PSA_ECC_FAMILY_TWISTED_EDWARDS) = 0x4142.
+ * mbedTLS 3.6.2 defines no PSA_KEY_TYPE_ED25519_PUBLIC_KEY macro, so the
+ * fallback literal is the one that compiles; both values fail identically on
+ * a factory-default build (zero Ed25519 symbols), so the measured verdict is
+ * unchanged - this is a reference-implementation precision fix. */
 #ifndef PSA_KEY_TYPE_ED25519_PUBLIC_KEY
-#define PSA_KEY_TYPE_ED25519_PUBLIC_KEY ((psa_key_type_t)0x4101)
+#define PSA_KEY_TYPE_ED25519_PUBLIC_KEY ((psa_key_type_t)0x4142)
 #endif
 #ifndef PSA_ALG_PURE_EDDSA
 #define PSA_ALG_PURE_EDDSA ((psa_algorithm_t)0x06000D00)
