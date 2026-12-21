@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "probes/swift-crypto/**"
+      - "probes/swiftcrypto/**"
       - ".github/workflows/swift-crypto-probe.yml"
 
 permissions:
@@ -18,21 +18,8 @@ jobs:
       - uses: swift-actions/setup-swift@v2
         with:
           swift-version: "6.0.1"
-      - name: Diagnose manifest as SwiftPM sees it
-        working-directory: probes/swift-crypto
-        run: |
-          pwd
-          ls -la
-          swift package dump-package
-          echo "--- resolved ---"
-          cat Package.resolved 2>/dev/null || echo "no Package.resolved"
-          echo "--- tree ---"
-          find . -maxdepth 2 -type d
-      - name: Resolve (verbose)
-        working-directory: probes/swift-crypto
-        run: swift package resolve -v 2>&1 | tail -40
       - name: Run probe
-        working-directory: probes/swift-crypto
+        working-directory: probes/swiftcrypto
         run: |
           swift run 2>&1 | tee raw.log
           grep -o '\[.*\]' raw.log > results.json || cp swift-crypto-results.json results.json
@@ -41,9 +28,9 @@ jobs:
         run: |
           git config user.name "DSHCorrectover"
           git config user.email "234114134@coze.email"
-          mkdir -p probes/swift-crypto/results
-          cp results.json probes/swift-crypto/results/latest.json
-          git add probes/swift-crypto/results/latest.json
+          mkdir -p probes/swiftcrypto/results
+          cp results.json probes/swiftcrypto/results/latest.json
+          git add probes/swiftcrypto/results/latest.json
           git commit -m "probe: swift-crypto Ed25519 small-order results
 
           Signed-off-by: Guigui Wang <wangguigui@correctover.com>" || echo "no changes"
