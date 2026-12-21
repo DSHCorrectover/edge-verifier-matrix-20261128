@@ -1,0 +1,37 @@
+name: swift-crypto-ed25519-small-order-probe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "probes/swift-crypto/**"
+      - ".github/workflows/swift-crypto-probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "5.10.1"
+      - name: Run probe
+        working-directory: probes/swift-crypto
+        run: |
+          swift run 2>&1 | tee raw.log
+          grep -o '\[.*\]' raw.log > results.json || cp swift-crypto-results.json results.json
+          cat results.json
+      - name: Commit results
+        run: |
+          git config user.name "DSHCorrectover"
+          git config user.email "234114134@coze.email"
+          mkdir -p probes/swift-crypto/results
+          cp results.json probes/swift-crypto/results/latest.json
+          git add probes/swift-crypto/results/latest.json
+          git commit -m "probe: swift-crypto Ed25519 small-order results
+
+          Signed-off-by: Guigui Wang <wangguigui@correctover.com>" || echo "no changes"
+          git push
