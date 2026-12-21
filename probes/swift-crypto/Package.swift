@@ -1,10 +1,10 @@
-// swift-tools-version:5.9
+// swift-tools-version:6.0
 import PackageDescription
 
 let package = Package(
     name: "SmallOrderProbe",
     dependencies: [
-        // Pinned: 3.15.1 manifest is tools-version 5.x compatible; latest (5.4.0) requires tools 6.2
+        // pinned 3.15.1: dep manifest tools-version (5.10) must be <= root tools-version
         .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.15.1")
     ],
     targets: [
