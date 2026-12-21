@@ -1,0 +1,4 @@
+[
+{"vector":"identity-accept","swift-crypto":"ACCEPT","init_error":"","divergence_from_known":"NO","known":"tweetnacl-1.4.0=ACCEPT, pyca=ACCEPT"},
+{"vector":"order2-reject","swift-crypto":"REJECT","init_error":"","divergence_from_known":"NO","known":"tweetnacl-1.4.0=REJECT, pyca=REJECT"}
+]
