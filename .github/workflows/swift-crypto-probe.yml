@@ -12,12 +12,12 @@ permissions:
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: swift-actions/setup-swift@v2
         with:
-          swift-version: "5.10.1"
+          swift-version: "6.0.1"
       - name: Run probe
         working-directory: probes/swift-crypto
         run: |
